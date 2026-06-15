@@ -21,7 +21,7 @@ const Signup = () => {
 	const handleSubmit = async (e) => {
 		e.preventDefault();
 		try {
-			const url = 'https://pizza-app-backend12.herokuapp.com/api/users';
+			const url = '/api/users';
 			const { data: res } = await axios.post(url, data);
 			setMsg(res.message);
 		} catch (error) {

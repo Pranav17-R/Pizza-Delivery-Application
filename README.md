@@ -1,30 +1,64 @@
-# OIBSIP_Pizza-delivery-app
+# Pizza Desk
 
-This is a Full stack Pizza Delivery Web App .
+**Pizza Desk** is a feature-rich, full-stack Pizza Delivery Web Application built using the MERN stack (MongoDB, Express, React, Node.js). 
 
-## Features : -
+It features a customized "Make Your Own Pizza" builder, user authentication, a dashboard interface for administrators to manage inventory/orders, and a local development checkout fallback mechanism.
 
-1. For User :-
+---
 
--   User login and Admin login with complete registration , authorization ,email verification and forgot password system.
--   User can add already present pizza items to the cart or can customize his/her own pizza and add it to cart.
--   Razorpay integration for payment.
--   All orders made by user are displayed in "My Orders".
--   User can see order status as delivered or not delivered.
+## 🚀 Key Features
 
-2. For Admin :-
+### For Users:
+- **Registration & Authentication**: Secure sign-up, sign-in, JWT session verification, email verification, and password reset flows.
+- **Pizza Menu**: Browse a variety of standard pizzas, customize sizes, select quantities, and add items to the shopping cart.
+- **Make Your Own Pizza**: Select size, pizza base, toppings (up to 3), sauce, and cheese type. Prices calculate dynamically based on selections.
+- **Cart & Simulated Checkout**: Manage cart items, view dynamic subtotal calculation, and check out instantly using the local dev mock checkout.
+- **My Orders**: View current order history and track order status (Pending or Delivered).
 
--   Admin can see present users list , pizzas list ,orders list ,bases list and toppings list.
--   Edit or delete the pizzas present .
--   Edit or delete the pizza bases and toppings present.
--   Add new pizzas , pizza bases and toppings.
--   Admin can change order status as delivered from his side which will get reflected to User.
+### For Administrators:
+- **Admin Dashboard**: Accessible from the dropdown menu for admin accounts.
+- **Orders Management**: View all orders placed by all users. Click the **"Deliver"** button to confirm delivery and reflect status to users instantly.
+- **Inventory Control**: View, add, update, or delete Pizzas, Bases, and Toppings.
+- **User Directory**: View names, emails, addresses, and user IDs of all registered accounts.
 
-## Tech Stack :-
+---
 
-Mongo DB , React js , Express js , Node js, Redux, Axios , Chakra UI , Ant Design
+## 🛠️ Tech Stack
+- **Database**: MongoDB (via Mongoose)
+- **Frontend**: React.js, Redux, Axios, Chakra UI, Ant Design, Bootstrap
+- **Backend**: Node.js, Express.js, JWT, Nodemailer (for emails)
+- **Tooling**: Concurrently (runs frontend & backend in parallel)
 
+---
 
-## Demo :-
+## 🔑 Seeded Accounts
+The database automatically seeds default users and inventory. Use these credentials to test the flows:
 
-https://user-images.githubusercontent.com/81703477/176437498-a0c951d8-1c74-427f-8cc8-8ed6c4f3afe0.mp4
+| Role  | Email | Password |
+|---|---|---|
+| **Admin** | `admin@pizza.com` | `AdminPassword@123` |
+| **User**  | `user@pizza.com`  | `UserPassword@123` |
+
+---
+
+## ⚙️ Running Locally
+
+### Prerequisites
+- Node.js installed
+- MongoDB service running locally on port `27017` (e.g. `mongodb://localhost:27017/pizza-delivery`)
+
+### Quick Start
+You can run both frontend and backend concurrently from the workspace root:
+
+1. Open your terminal in the root workspace folder (`Pizza_delivery_application`).
+2. Run the start script:
+   ```bash
+   npm start
+   ```
+   *This starts the Node backend on `http://localhost:8080` and the React dev server on `http://localhost:3000`, automatically opening your browser.*
+
+---
+
+## 🧪 Local Testing & Checkout Mocking
+- To enable easy local development without unconfigured payment API keys, the application automatically catches Razorpay connection errors and falls back to **simulating a successful transaction**.
+- Placing an order will automatically create a mock transaction, clear your cart, save the order inside MongoDB, and allow administrators to immediately view and confirm it on the **Admin panel**.

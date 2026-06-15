@@ -31,7 +31,7 @@ const Main = () => {
 								fontSize='3xl'
 								color='white'
 							>
-								PIZZA PARADISE brings
+								PIZZA DESK brings
 							</Text>
 							<Text
 								textAlign='center'
@@ -276,7 +276,7 @@ const Main = () => {
 						</SimpleGrid>
 					</VStack>
 					<VStack backgroundColor='#dee2e6' width='100%'>
-						<Text>@Copyright2022</Text>
+						<Text>@Copyright {new Date().getFullYear()}</Text>
 					</VStack>
 				</VStack>
 			</Flex>

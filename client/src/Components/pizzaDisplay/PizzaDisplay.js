@@ -64,7 +64,7 @@ export default function PizzaDisplay() {
 							>
 								Want to make your own pizza??
 							</Text>
-							<Link to='/myopizza'>
+							<Link to='/myoPizza'>
 								<Button
 									color='#b33030'
 									padding='10px'

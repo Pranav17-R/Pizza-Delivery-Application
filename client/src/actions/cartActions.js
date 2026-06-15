@@ -47,3 +47,8 @@ export const deleteFromCart = (pizza) => (dispatch, getState) => {
 	const cartItems = getState().cart.cartItems;
 	localStorage.setItem('cartItems', JSON.stringify(cartItems));
 };
+
+export const clearCart = () => (dispatch) => {
+	dispatch({ type: 'CLEAR_CART' });
+	localStorage.removeItem('cartItems');
+};

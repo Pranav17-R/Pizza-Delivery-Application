@@ -20,7 +20,7 @@ import ForgotPassword from './Screens/ForgotPassword';
 import Home from './Screens/Home';
 import Login from './Screens/Login';
 import Main from './Screens/Main';
-import MyoPizza from './Screens/myoPizza/MyoPizza';
+import MyoPizza from './Screens/myoPizza/myoPizza';
 import OrderScreen from './Screens/OrderScreen/OrderScreen';
 import Orderslist from './Screens/Orderslist.js';
 import PasswordReset from './Screens/PasswordReset';
@@ -31,6 +31,7 @@ import Userslist from './Screens/Userslist.js';
 
 function App() {
 	const [isAdmin, setIsAdmin] = useState(false);
+	const [loading, setLoading] = useState(true);
 
 	const userstate = useSelector((state) => state.setUserData);
 	const user = userstate.userData;
@@ -40,7 +41,7 @@ function App() {
 		let token = localStorage.getItem('token');
 		if (token) {
 			const url =
-				'https://pizza-app-backend12.herokuapp.com/api/auth/jwt/verify';
+				'/api/auth/jwt/verify';
 			axios
 				.get(url, {
 					params: {
@@ -56,12 +57,24 @@ function App() {
 							dispatch(setUserData(res.data.userData));
 						}
 					}
+					setLoading(false);
 				})
 				.catch((err) => {
 					console.log(err);
+					setLoading(false);
 				});
+		} else {
+			setLoading(false);
 		}
 	}, [dispatch]);
+
+	if (loading) {
+		return (
+			<div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
+				<h3>Loading session...</h3>
+			</div>
+		);
+	}
 
 	return (
 		<Routes>

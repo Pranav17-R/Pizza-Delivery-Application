@@ -2,6 +2,7 @@ import { Alert, AlertIcon, Button, Spinner } from '@chakra-ui/react';
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { placeOrder } from '../../actions/orderAction';
+import { clearCart } from '../../actions/cartActions';
 
 export default function Checkout({ subtotal }) {
 	const orderstate = useSelector((state) => state.placeOrder);
@@ -10,11 +11,11 @@ export default function Checkout({ subtotal }) {
 	//if success is true, then redirect to orders page and clear the cart
 	useEffect(() => {
 		if (success) {
-			localStorage.removeItem('cartItems');
+			dispatch(clearCart());
 		} else {
 			return;
 		}
-	}, [success]);
+	}, [success, dispatch]);
 
 	return (
 		<>

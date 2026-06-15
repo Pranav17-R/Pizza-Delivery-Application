@@ -10,7 +10,7 @@ export default function ForgotPassword() {
 	const handleSubmit = async (e) => {
 		e.preventDefault();
 		try {
-			const url = `https://pizza-app-backend12.herokuapp.com/api/password-reset`;
+			const url = `/api/password-reset`;
 			const { data } = await axios.post(url, { email });
 			setMsg(data.message);
 			setError('');

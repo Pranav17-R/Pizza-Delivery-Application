@@ -17,7 +17,7 @@ export default function Navbar() {
 		<nav className='navbar navbar-expand-lg navbar-dark custom-navbar  '>
 			<div className='container-fluid'>
 				<a className='navbar-brand' href='/'>
-					PIZZA PARADISE
+					PIZZA DESK
 				</a>
 				<button
 					className='navbar-toggler'
@@ -51,6 +51,16 @@ export default function Navbar() {
 										className='dropdown-menu'
 										aria-labelledby='dropdownMenuButton1'
 									>
+										{user?.role === 'admin' && (
+											<li>
+												<Link
+													to='/admin'
+													className='dropdown-item'
+												>
+													Admin Panel
+												</Link>
+											</li>
+										)}
 										<li>
 											<Link
 												to='/myorders'

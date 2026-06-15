@@ -33,7 +33,6 @@ export default function MyoPizzaDisplay() {
 	const [cheesee, setCheese] = useState('');
 	const [tags, setTags] = useState([]);
 	const [sauce, setSauce] = useState('');
-	const [price, setPrice] = useState(0);
 	const [basename, setBasename] = useState('');
 	const [cartItem, setCartItem] = useState({
 		name: 'Make your Own Pizza',
@@ -43,20 +42,12 @@ export default function MyoPizzaDisplay() {
 		varient: '',
 		quantity: 1,
 		prices: 0,
-		// price: '',
 	});
 
 	const { bases } = basestate;
 	const { sauces } = saucestate;
 	const { toppings } = toppingstate;
 	const { cheese } = cheesestate;
-	const children = [];
-
-	children.push(
-		toppings.map((topping) => {
-			return <Option value={topping.name}>{topping.name}</Option>;
-		}),
-	);
 
 	useEffect(() => {
 		dispatch(getAllBases());
@@ -64,6 +55,42 @@ export default function MyoPizzaDisplay() {
 		dispatch(getAllSauces());
 		dispatch(getAllCheese());
 	}, [dispatch]);
+
+	// Dynamic Price Calculation
+	useEffect(() => {
+		let basePriceOfSize = 0;
+		if (cartItem.varient === 'small') {
+			basePriceOfSize = 200;
+		} else if (cartItem.varient === 'medium') {
+			basePriceOfSize = 300;
+		} else if (cartItem.varient === 'large') {
+			basePriceOfSize = 400;
+		}
+
+		let extraBasePrice = 0;
+		if (basename && bases && bases.length > 0) {
+			const selectedBase = bases.find((b) => b.name === basename);
+			if (
+				selectedBase &&
+				selectedBase.prices &&
+				selectedBase.prices[0] &&
+				cartItem.varient
+			) {
+				extraBasePrice =
+					Number(selectedBase.prices[0][cartItem.varient]) || 0;
+			}
+		}
+
+		const totalPricePerPizza = basePriceOfSize + extraBasePrice;
+		const totalOrderPrice = totalPricePerPizza * cartItem.quantity;
+
+		setCartItem((prev) => {
+			if (prev.prices !== totalOrderPrice) {
+				return { ...prev, prices: totalOrderPrice };
+			}
+			return prev;
+		});
+	}, [cartItem.varient, cartItem.quantity, basename, bases]);
 
 	return (
 		<Flex justifyContent='center'>
@@ -92,19 +119,9 @@ export default function MyoPizzaDisplay() {
 							</Text>
 						</HStack>
 						<RadioGroup
+							value={cartItem.varient}
 							onChange={(value) => {
-								const d = { ...cartItem };
-								d.varient = value;
-								if (value === 'small') {
-									d.prices = 200;
-								} else if (value === 'medium') {
-									d.prices = 300;
-								} else if (value === 'large') {
-									d.prices = 400;
-								}
-								console.log(value);
-								setPrice(d.prices);
-								setCartItem(d);
+								setCartItem((prev) => ({ ...prev, varient: value }));
 							}}
 						>
 							<Stack direction='row'>
@@ -119,59 +136,19 @@ export default function MyoPizzaDisplay() {
 						<Select
 							style={{ width: '100%' }}
 							placeholder='Select option'
+							value={basename || undefined}
 							onChange={(value) => {
 								setBasename(value);
 							}}
 						>
-							{bases.map((base, index) => {
-								return (
-									<option value={base.name}>
-										<text
-											onClick={() => {
-												const d = { ...cartItem };
-												if (
-													cartItem?.varient ===
-													'small'
-												) {
-													d.prices =
-														200 +
-														base.prices[0][
-															cartItem?.varient
-														] *
-															cartItem?.quantity;
-												} else if (
-													cartItem?.varient ===
-													'medium'
-												) {
-													d.prices =
-														300 +
-														base.prices[0][
-															cartItem?.varient
-														] *
-															cartItem?.quantity;
-												} else if (
-													cartItem?.varient ===
-													'large'
-												) {
-													d.prices =
-														400 +
-														base.prices[0][
-															cartItem?.varient
-														] *
-															cartItem?.quantity;
-												}
-												// d.price = base.prices;
-												setPrice(d.prices);
-												setCartItem(d);
-											}}
-										>
-											{base.name} |{' '}
-											{base.prices[0][cartItem?.varient]}
-											/-
-										</text>
-									</option>
-								);
-							})}
+							{bases.map((base) => (
+								<Option key={base.name} value={base.name}>
+									{base.name}
+									{cartItem.varient
+										? ` | ${base.prices[0][cartItem.varient]}/-`
+										: ''}
+								</Option>
+							))}
 						</Select>
 						<Text padding='10px' fontSize='2xl'>
 							Select any 3 toppings:-
@@ -190,7 +167,11 @@ export default function MyoPizzaDisplay() {
 							style={{ width: '100%' }}
 							placeholder='Tags Mode'
 						>
-							{children}
+							{toppings.map((topping) => (
+								<Option key={topping.name} value={topping.name}>
+									{topping.name}
+								</Option>
+							))}
 						</Select>
 						<Text padding='10px' fontSize='2xl'>
 							Select sauce of your choice :-
@@ -198,15 +179,14 @@ export default function MyoPizzaDisplay() {
 						<Select
 							style={{ width: '100%' }}
 							placeholder='Select option'
+							value={sauce || undefined}
 							onChange={(value) => setSauce(value)}
 						>
-							{sauces.map((sauce) => {
-								return (
-									<option value={sauce.name}>
-										{sauce.name}
-									</option>
-								);
-							})}
+							{sauces.map((s) => (
+								<Option key={s.name} value={s.name}>
+									{s.name}
+								</Option>
+							))}
 						</Select>
 						<Text padding='10px' fontSize='2xl'>
 							Select cheese of your choice:-
@@ -214,15 +194,14 @@ export default function MyoPizzaDisplay() {
 						<Select
 							style={{ width: '100%' }}
 							placeholder='Select option'
+							value={cheesee || undefined}
 							onChange={(value) => setCheese(value)}
 						>
-							{cheese.map((cheese) => {
-								return (
-									<option value={cheese.name}>
-										{cheese.name}
-									</option>
-								);
-							})}
+							{cheese.map((ch) => (
+								<Option key={ch.name} value={ch.name}>
+									{ch.name}
+								</Option>
+							))}
 						</Select>
 
 						<Text padding='10px' fontSize='2xl'>
@@ -231,21 +210,16 @@ export default function MyoPizzaDisplay() {
 						<Select
 							style={{ width: '100%' }}
 							placeholder='Select option'
+							value={cartItem.quantity}
 							onChange={(value) => {
-								const d = { ...cartItem };
-								d.quantity = value;
-								let total = price * value;
-								d.prices = total;
-								setCartItem(d);
+								setCartItem((prev) => ({ ...prev, quantity: value }));
 							}}
 						>
-							{[...Array(10).keys()].map((x, i) => {
-								return (
-									<option key={i} value={i + 1}>
-										{i + 1}
-									</option>
-								);
-							})}
+							{[...Array(10).keys()].map((x, i) => (
+								<Option key={i + 1} value={i + 1}>
+									{i + 1}
+								</Option>
+							))}
 						</Select>
 
 						<Button
@@ -254,16 +228,33 @@ export default function MyoPizzaDisplay() {
 							backgroundColor=' #b33030'
 							color='white'
 							onClick={() => {
-								const d = { ...cartItem };
-								d.description = `${basename}, ${tags
-									.join(' , ')
-									.toString()} , ${sauce}, ${cheesee}`;
-								console.log(d.description);
-								d._id = nanoid(24);
-								setCartItem(d);
-								console.log(cartItem);
-								dispatch(addToCart(d, d.quantity, d.varient));
-								console.log('Added');
+								if (!cartItem.varient) {
+									alert('Please select a pizza size');
+									return;
+								}
+								if (!basename) {
+									alert('Please select a pizza base');
+									return;
+								}
+								if (!sauce) {
+									alert('Please select a sauce');
+									return;
+								}
+								if (!cheesee) {
+									alert('Please select a cheese option');
+									return;
+								}
+
+								const uniqueId = nanoid(24);
+								const description = `${basename}, ${tags.join(' , ')}, ${sauce}, ${cheesee}`;
+								const finalCartItem = {
+									...cartItem,
+									_id: uniqueId,
+									description: description,
+								};
+
+								dispatch(addToCart(finalCartItem, finalCartItem.quantity, finalCartItem.varient));
+								alert('Pizza added to cart!');
 							}}
 						>
 							Add to Cart

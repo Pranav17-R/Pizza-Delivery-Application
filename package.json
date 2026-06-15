@@ -1,0 +1,13 @@
+{
+  "name": "pizza-delivery-app-root",
+  "version": "1.0.0",
+  "description": "Root configuration to run client and server concurrently",
+  "scripts": {
+    "start-server": "npm start --prefix server",
+    "start-client": "npm start --prefix client",
+    "start": "npx concurrently \"npm run start-server\" \"npm run start-client\""
+  },
+  "dependencies": {
+    "concurrently": "^7.6.0"
+  }
+}
